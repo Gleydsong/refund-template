@@ -1,5 +1,8 @@
 // Seleciona os elementos do formularios
+const form = document.querySelector("form");
 const amount = document.getElementById("amount");
+const expense = document.getElementById("expense");
+const category = document.getElementById("category");
 
 // Capturando o evendo deinputpara formatar valor
 amount.oninput = () => {
@@ -20,3 +23,7 @@ function formatCurrencyBRL(value) {
   // Retirna o valor formatado.
   return value;
 }
+
+form.onsubmit = (event) => {
+  e.preventDefault();
+};
