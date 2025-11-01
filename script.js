@@ -68,8 +68,16 @@ function expreseAdd(newExpense) {
     // Adciona name e categoria ao expenseInfo
     expenseInfo.append(expenseName, expenseCategory);
 
+    // Cria o valor da despesa
+    const expenseAmount = document.createElement("span");
+    expenseAmount.classList.add("expense-amount");
+    expenseAmount.innerHTML = `<small>R$</small>${newExpense.amount
+      .toUpperCase()
+      .replace("R$", "")
+      .trim()}`;
+
     //Adiciona as informações da despesa ao item da lista.
-    expenseItem.append(expenseIcon, expenseInfo);
+    expenseItem.append(expenseIcon, expenseInfo, expenseAmount);
 
     expenseList.append(expenseItem);
   } catch (error) {
