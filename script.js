@@ -4,6 +4,9 @@ const amount = document.getElementById("amount");
 const expense = document.getElementById("expense");
 const category = document.getElementById("category");
 
+// Seleciona o elemento da lista de despesas.
+const expenseList = document.querySelector("ul");
+
 // Capturando o evendo deinputpara formatar valor
 amount.oninput = () => {
   let value = amount.value.replace(/\D/g, "");
@@ -35,5 +38,42 @@ form.onsubmit = (event) => {
     amount: amount.value,
     created_at: new Date(),
   };
-  console.log(newExpense);
+  // Chama a função para adicionar a nova despesa.
+  expreseAdd(newExpense);
 };
+
+function expreseAdd(newExpense) {
+  try {
+    // Cria o elemento para adicionar na lista de despesas.
+    const expenseItem = document.createElement("li");
+    expenseItem.classList.add("expense");
+
+    // Cria um icone da categoria
+    const expenseIcon = document.createElement("img");
+    expenseIcon.setAttribute("src", `./img/${newExpense.category_id}.svg`);
+    expenseIcon.setAttribute("alt", newExpense.category_name);
+
+    // Cria a informação da despesa
+    const expenseInfo = document.createElement("div");
+    expenseInfo.classList.add("expense-info");
+
+    // Cria o nome da despesa
+    const expenseName = document.createElement("strong");
+    expenseName.textContent = newExpense.expense;
+
+    // Cria a categoria da despesa
+    const expenseCategory = document.createElement("span");
+    expenseCategory.textContent = newExpense.category_name;
+
+    // Adciona name e categoria ao expenseInfo
+    expenseInfo.append(expenseName, expenseCategory);
+
+    //Adiciona as informações da despesa ao item da lista.
+    expenseItem.append(expenseIcon, expenseInfo);
+
+    expenseList.append(expenseItem);
+  } catch (error) {
+    alert("Erro ao adicionar despesa. Por favor, tente novamente.");
+    console.log(error);
+  }
+}
