@@ -6,6 +6,7 @@ const category = document.getElementById("category");
 
 // Seleciona o elemento da lista de despesas.
 const expenseList = document.querySelector("ul");
+const expensesQuantity = document.querySelector("aside header p span");
 
 // Capturando o evendo deinputpara formatar valor
 amount.oninput = () => {
@@ -41,7 +42,7 @@ form.onsubmit = (event) => {
   // Chama a função para adicionar a nova despesa.
   expreseAdd(newExpense);
 };
-
+// Adiciona um novo item na lista de despesas.
 function expreseAdd(newExpense) {
   try {
     // Cria o elemento para adicionar na lista de despesas.
@@ -86,8 +87,25 @@ function expreseAdd(newExpense) {
     expenseItem.append(expenseIcon, expenseInfo, expenseAmount, removeIcon);
 
     expenseList.append(expenseItem);
+    updateTotals();
   } catch (error) {
     alert("Erro ao adicionar despesa. Por favor, tente novamente.");
     console.log(error);
+  }
+}
+
+//Atualiza os totais ]
+function updateTotals() {
+  try {
+    //recupera todos os itens (li) da lista (ul)
+    const items = expenseList.children;
+
+    //Atualiza a quatidade de itens da lista.
+    expensesQuantity.textContent = `${items.length} ${
+      items.length > 1 ? "despesa" : "despesas"
+    }`;
+  } catch (error) {
+    console.log(error);
+    alert("Erro ao atualizar totais. Por favor, tente novamente.");
   }
 }
