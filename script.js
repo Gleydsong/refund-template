@@ -76,8 +76,14 @@ function expreseAdd(newExpense) {
       .replace("R$", "")
       .trim()}`;
 
+    // Cria o icone de remover
+    const removeIcon = document.createElement("img");
+    removeIcon.classList.add("remove-icon");
+    removeIcon.setAttribute("src", "./img/remove.svg");
+    removeIcon.setAttribute("alt", "Remover despesa");
+
     //Adiciona as informações da despesa ao item da lista.
-    expenseItem.append(expenseIcon, expenseInfo, expenseAmount);
+    expenseItem.append(expenseIcon, expenseInfo, expenseAmount, removeIcon);
 
     expenseList.append(expenseItem);
   } catch (error) {
