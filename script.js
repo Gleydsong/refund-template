@@ -96,7 +96,8 @@ function expenseAdd(newExpense) {
 
     // Adiciona o item na lista
     expenseList.append(expenseItem);
-
+    // Limpa o formulário
+    formClear();
     // Atualiza os totais
     updateTotals();
   } catch (error) {
@@ -156,4 +157,26 @@ function updateTotals() {
     alert("Não foi possível atualizar os totais.");
     console.log(error);
   }
+}
+
+// Evento que captura o click nos itens das listas
+
+expenseList.addEventListener("click", function (event) {
+  // Verifica se o click foi no ícone de remover
+  if (event.target.classList.contains("remove-icon")) {
+    // Obtém se a li pai do elemento clicado
+    const item = event.target.closest(".expense");
+    // Remove o item da lista
+    item.remove();
+    // Atualiza os totais
+    updateTotals();
+  }
+});
+
+function formClear() {
+  expense.value = "";
+  category.value = "";
+  amount.value = "";
+
+  expense.focus();
 }
