@@ -177,8 +177,6 @@ aside header p {
 }
 
 aside header p span {
-  color: #4d5c57;
-  font-weight: 400;
   font-size: 0.87rem;
 }
 
@@ -206,8 +204,7 @@ aside ul {
   flex-direction: column;
   gap: 1rem;
 
-  max-height: 310px;
-  min-height: 310px;
+  height: 310px;
 
   overflow-y: scroll;
 }
